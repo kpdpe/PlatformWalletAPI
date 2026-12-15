@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>ScanPay.Wallet.WalletServices</RootNamespace>
+    <AssemblyName>ScanPay.Wallet.WalletServices</AssemblyName>
+    <DefaultItemExcludes>$(DefaultItemExcludes);**\bin\**;**\obj\**;**\artifacts\**;_git_metadata_backup\**;**\_git_metadata_backup\**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="PlatformLibrary\**" />
+    <Compile Remove="PlatformProcessorLibrary\**" />
+    <EmbeddedResource Remove="PlatformLibrary\**" />
+    <EmbeddedResource Remove="PlatformProcessorLibrary\**" />
+    <None Remove="PlatformLibrary\**" />
+    <None Remove="PlatformProcessorLibrary\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove=".gitattributes" />
+    <None Remove=".gitignore" />
+    <None Remove=".gitmodules" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\PlatformProcessorLibrary\ACHProcessor\ACHProcessor.csproj" />
+    <ProjectReference Include="..\..\PlatformProcessorLibrary\CardProcessor\CardProcessor.csproj" />
+    <ProjectReference Include="..\..\PlatformLibrary\FileModel\FileModel.csproj" />
+    <ProjectReference Include="..\..\PlatformLibrary\ProcessorModel\ProcessorModel.csproj" />
+    <ProjectReference Include="..\..\PlatformLibrary\WalletModel\WalletModel.csproj" />
+    <ProjectReference Include="..\..\PlatformProcessorLibrary\ProcessorFactory\ProcessorFactory.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AWSProjectType>Lambda</AWSProjectType>
+    <TargetFramework>net10.0</TargetFramework>
+    <GenerateRuntimeConfigurationFiles>true</GenerateRuntimeConfigurationFiles>
+    <RootNamespace>ScanPay.Lambda.GetBankAccount</RootNamespace>
+    <AssemblyName>ScanPay.Lambda.GetBankAccount</AssemblyName>
+    <DefaultItemExcludes>$(DefaultItemExcludes);**\bin\**;**\obj\**;**\artifacts\**;_git_metadata_backup\**;**\_git_metadata_backup\**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="WalletAPIService\**" />
+    <EmbeddedResource Remove="WalletAPIService\**" />
+    <None Remove="WalletAPIService\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove=".gitattributes" />
+    <None Remove=".gitignore" />
+    <None Remove=".gitmodules" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Amazon.Lambda.Serialization.Json" Version="1.6.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\PlatformLibrary\WalletModel\WalletModel.csproj" />
+    <ProjectReference Include="..\WalletAPIService\WalletServices.csproj" />
+  </ItemGroup>
+
+</Project>
